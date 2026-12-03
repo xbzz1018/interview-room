@@ -58,6 +58,14 @@ npm run test:desktop
 npm run licenses
 ```
 
-检查打包产物时，先设置 `$env:INTERVIEW_DESKTOP_EXE` 为完整 exe 路径，再运行桌面检查。浏览器检查使用本机 Microsoft Edge。
+要检查打包后的 Windows 文件夹版，从仓库根目录执行：
+
+```powershell
+npm run package:desktop
+$env:INTERVIEW_DESKTOP_EXE = (Resolve-Path 'release/Interview Room-win32-x64/Interview Room.exe').Path
+npm run test:desktop
+```
+
+`test:desktop` 会打开桌面窗口，并使用临时工作区。浏览器检查 `test:ui` 使用本机 Microsoft Edge。
 
 `npm run screenshots` 使用独立的合成工作区生成四张展示图，检查流程状态与内容，再写入 `images/`。不会读取个人工作区或调用外部模型。
