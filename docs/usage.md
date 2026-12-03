@@ -13,6 +13,15 @@
 
 网页版默认地址 `http://127.0.0.1:4318`，运行时保留服务窗口。新启动网页 CMD 会先检查并构建源码；若已有同一工作区服务，则直接打开。
 
+需要从脚本启动网页版时，可关闭自动打开浏览器：
+
+```powershell
+$env:INTERVIEW_NO_BROWSER = '1'
+npm start
+```
+
+打开 <http://127.0.0.1:4318/> 可手动进入页面。停止服务后，执行 `Remove-Item Env:INTERVIEW_NO_BROWSER` 恢复该终端的默认启动方式。
+
 桌面 CMD 优先打开 `release/Interview Room-win32-x64/Interview Room.exe`，尚未打包时构建并打开开发桌面。文件夹版自带运行时，无需另装 Node；分发时保留整个文件夹。当前没有安装器、签名和自动更新。
 
 ## 模型
